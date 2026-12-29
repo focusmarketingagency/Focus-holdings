@@ -1,48 +1,69 @@
-const ring = document.getElementById('ring');
-const input = ring.querySelector('input');
-const words = [...ring.querySelectorAll('.word')];
-const items = [...ring.querySelectorAll('li')];
-const marks = [...ring.querySelectorAll('.scale span')];
+// The software banner slides sideways and its slabs turn in 3D as the page scrolls down.
+// Without this, or with reduced motion, it is a normal row you swipe.
+const block = document.querySelector('.screen');
+const run = document.querySelector('.run');
+const track = run.querySelector('.track');
+const slabs = [...track.querySelectorAll('.slab')];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-let focus = 0, target = 0, frame = 0, last = 0;
+const goal = { x: 0, lean: 1, px: 0, py: 0 };
+const now = { ...goal };
+let pinned = false, fit = 1, travel = 0, width = 0, middles = [], frame = 0, last = 0;
 
 function draw() {
-  const near = Math.round(focus);
-  ring.style.setProperty('--focus', focus);
-  words.forEach((w, i) => {
-    w.style.setProperty('--d', Math.abs(i - focus));
-    w.style.zIndex = i === near ? 1 : 0;
-    items[i].classList.toggle('on', i === near);
+  const turn = width < 800 ? 0.6 : 1;
+  block.style.transform = `translateZ(${-90 * now.lean}px) rotateX(${(18 * now.lean - now.py * 4) * turn}deg) rotateY(${(-10 * now.lean + now.px * 5) * turn}deg)`;
+  if (!pinned) return;
+  track.style.transform = `translate3d(${-now.x}px, 0, 0) scale(${fit})`;
+  slabs.forEach((slab, i) => {
+    const off = Math.max(-1.2, Math.min(1.2, (middles[i] - now.x - width / 2) / width));
+    slab.style.transform = `perspective(1500px) translateZ(${-140 * Math.abs(off)}px) rotateY(${-30 * turn * off}deg)`;
   });
-  input.setAttribute('aria-valuetext', `${words[near].textContent}, ${marks[near].textContent.toLowerCase()}`);
 }
-function step(now) {
-  focus += (target - focus) * (1 - Math.exp((last - now) / 180));
-  last = now;
-  if (still.matches || Math.abs(target - focus) < .004) focus = target;
-  input.value = focus;
+function step(time) {
+  const ease = 1 - Math.exp((last - time) / 110);
+  last = time;
+  let moving = false;
+  for (const k in goal) {
+    now[k] += (goal[k] - now[k]) * ease;
+    if (Math.abs(goal[k] - now[k]) < (k === 'x' ? 0.3 : 0.002)) now[k] = goal[k];
+    else moving = true;
+  }
   draw();
-  frame = focus === target ? 0 : requestAnimationFrame(step);
+  frame = moving ? requestAnimationFrame(step) : 0;
 }
-function rackTo(i) {
-  target = Math.min(3, Math.max(0, i));
-  if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+function wake() {
+  if (!frame && !still.matches) { last = performance.now(); frame = requestAnimationFrame(step); }
 }
-
-input.addEventListener('input', () => {
-  cancelAnimationFrame(frame); frame = 0;
-  focus = target = +input.value;
-  draw();
-});
-input.addEventListener('change', () => rackTo(Math.round(input.value)));
-input.addEventListener('keydown', e => {
-  const to = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 1, PageDown: -1, Home: -3, End: 3 }[e.key];
-  if (to) { e.preventDefault(); rackTo(Math.round(target) + to); }
-});
-words.forEach((w, i) => w.addEventListener('click', () => rackTo(i)));
-
-// Open on the far mark and pull focus to the near one, so the ring explains itself.
-if (!still.matches) { focus = 3; draw(); input.value = 3; setTimeout(() => { if (focus === 3) rackTo(0); }, 500); }
+function aim() {
+  goal.x = Math.min(travel, Math.max(0, -run.getBoundingClientRect().top));
+  goal.lean = Math.max(0, 1 - scrollY / (innerHeight * 0.6));
+  wake();
+}
+function measure() {
+  pinned = !still.matches;
+  run.classList.toggle('moves', pinned);
+  width = document.documentElement.clientWidth;
+  // On short screens the whole row shrinks until its tallest slab fits.
+  const tallest = Math.max(...slabs.map(s => s.offsetHeight));
+  fit = Math.min(1, (track.parentElement.offsetHeight - 32) / tallest);
+  travel = Math.max(0, track.offsetWidth * fit - width);
+  middles = slabs.map(s => (s.offsetLeft + s.offsetWidth / 2) * fit);
+  run.style.height = pinned ? `${travel + track.parentElement.offsetHeight}px` : '';
+  if (!pinned) [track, ...slabs].forEach(el => { el.style.transform = ''; });
+  if (still.matches) block.style.transform = '';
+  aim();
+  Object.assign(now, { x: goal.x, lean: goal.lean });
+  if (!still.matches) draw();
+}
+new ResizeObserver(measure).observe(track);
+addEventListener('resize', measure);
+addEventListener('scroll', aim, { passive: true });
+still.addEventListener('change', measure);
+if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => {
+  goal.px = e.clientX / innerWidth * 2 - 1;
+  goal.py = e.clientY / innerHeight * 2 - 1;
+  wake();
+}, { passive: true });
 
 // shortcut: the form opens the visitor's email app, switch to a form service when enquiries should arrive without one
 document.querySelector('form').addEventListener('submit', e => {

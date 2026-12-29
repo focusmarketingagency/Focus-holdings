@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://focusmarketingagency.github.io/Focus-holdings/preview.jpg">
 <meta property="og:image:alt" content="Focus Holdings: run the whole job from one screen">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#c3c8c8">
+<meta name="theme-color" content="#f1f3f2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c3c8c8'/%3E%3Cpath d='M4 15a10 10 0 0 1 20 0zM8 17a10 10 0 0 0 20 0z' fill='%23101313'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,44 +35,83 @@
 </header>
 
 <main id="main">
-  <div id="ring" style="--focus:0">
-    <div class="hero">
-      <div class="intro">
-        <h1><span>Run the whole job</span> <span>from one screen.</span></h1>
-        <div>
-          <p>Focus Holdings builds and owns applications for service businesses. Bookings, jobs, invoices and customer help, all in one place.</p>
-          <a class="button" href="#contact">Talk to us</a>
-        </div>
-      </div>
-      <div class="stage" id="software" aria-hidden="true">
-        <div class="word" style="--p:0%;--d:0">Book</div>
-        <div class="word" style="--p:33%;--d:1">Track</div>
-        <div class="word" style="--p:67%;--d:2">Bill</div>
-        <div class="word" style="--p:100%;--d:3">Help</div>
-      </div>
-      <div class="lens">
-        <div class="knurl"></div>
-        <div class="scale">
-          <span style="--i:0">Before</span>
-          <span style="--i:1">During</span>
-          <span style="--i:2">After</span>
-          <span style="--i:3">Always</span>
-          <input type="range" min="0" max="3" step="0.01" value="0" autocomplete="off" aria-label="Focus on a part of the software" aria-valuetext="Book, before">
-        </div>
-        <p class="hint">Drag the ring to change focus. The scale follows a job, from the first call to aftercare.</p>
+  <div class="hero">
+    <div class="intro">
+      <h1><span>Run the whole job</span> <span>from one screen.</span></h1>
+      <div>
+        <p>Focus Holdings builds and owns applications for service businesses. Bookings, jobs, invoices and customer help, all in one place.</p>
+        <a class="button" href="#contact">Talk to us</a>
       </div>
     </div>
-
-    <section class="lens services" aria-label="Software">
-      <ul>
-        <li class="on"><h3>Book</h3><p>Customers pick a time online. Your calendar and your team stay in step, without the phone calls.</p></li>
-        <li><h3>Track</h3><p>Who is on which job, what’s done and what’s late, on a phone or at the desk.</p></li>
-        <li><h3>Bill</h3><p>The finished job becomes an invoice, so nobody types the same details twice.</p></li>
-        <li><h3>Help</h3><p>Every request and reply sits with the customer’s history, so anyone can pick it up.</p></li>
-      </ul>
-      <p class="status">Our first applications are in development. <a href="#contact">Tell us what you need</a> and we’ll let you know when there’s something to try.</p>
-    </section>
+    <figure>
+      <div class="screen patina" aria-hidden="true">
+        <div class="job">
+          <b>Boiler service</b>
+          <p>Marcus is on site</p>
+          <ul>
+            <li class="done">Clean the burner</li>
+            <li class="now">Replace the filter</li>
+            <li>Test and sign off</li>
+          </ul>
+        </div>
+        <div class="sum"><b>$244.50</b><p>Invoice ready when the job is done</p></div>
+      </div>
+      <figcaption>Concept screen with sample data</figcaption>
+    </figure>
   </div>
+
+  <section class="run" id="software" aria-label="Software">
+    <div class="pin">
+      <div class="track">
+        <div class="lead">
+          <h2>Follow one job from first call to paid</h2>
+          <p>Every part shares the same information, so nothing gets typed twice.</p>
+        </div>
+        <article class="slab steel">
+          <div><h3>Book</h3><p>Customers pick a time online. Your calendar and your team stay in step, without the phone calls.</p></div>
+          <div class="ui" aria-hidden="true">
+            <b>Pick a time</b>
+            <div class="days"><span>Mon</span><span class="on">Tue</span><span>Wed</span><span>Thu</span></div>
+            <div class="times"><span>8:00</span><span>9:30</span><span class="on">10:30</span><span>1:00</span><span>2:30</span><span>4:00</span></div>
+            <p>Boiler service, about 2 hours</p>
+          </div>
+        </article>
+        <article class="slab patina">
+          <div><h3>Track</h3><p>Who is on which job, what’s done and what’s late, on a phone or at the desk.</p></div>
+          <div class="ui" aria-hidden="true">
+            <b>Marcus</b>
+            <ul>
+              <li class="done">On the way <span>10:12</span></li>
+              <li class="done">Arrived <span>10:28</span></li>
+              <li class="now">Working <span>Now</span></li>
+              <li>Signed off</li>
+            </ul>
+          </div>
+        </article>
+        <article class="slab pale">
+          <div><h3>Bill</h3><p>The finished job becomes an invoice, ready to send before you’ve left the driveway.</p></div>
+          <div class="ui" aria-hidden="true">
+            <b>Invoice</b>
+            <dl>
+              <div><dt>Labor, 2 hours</dt><dd>$180.00</dd></div>
+              <div><dt>Filter and seals</dt><dd>$64.50</dd></div>
+              <div class="total"><dt>Total</dt><dd>$244.50</dd></div>
+            </dl>
+            <span class="send">Send invoice</span>
+          </div>
+        </article>
+        <article class="slab steel">
+          <div><h3>Help</h3><p>Every request and reply sits with the customer’s history, so anyone can pick it up.</p></div>
+          <div class="ui" aria-hidden="true">
+            <b>Mill Road Bakery</b>
+            <p class="msg">The boiler is making that noise again.</p>
+            <p class="msg ours">Sorry about that. Marcus can be there tomorrow at 9. Does that work?</p>
+            <p class="msg">Perfect, thank you.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="company" id="company">
     <h2>One company behind every application</h2>
@@ -80,6 +119,7 @@
       <div>
         <p>Focus Holdings is a software company. We build applications for service businesses, and we keep ownership of what we build.</p>
         <p>That way the people who make the software are the people who look after it.</p>
+        <p>Our first applications are in development. <a href="#contact">Tell us what you need</a> and we’ll let you know when there’s something to try.</p>
       </div>
       <dl>
         <div><dt>Company</dt><dd>Focus Holdings</dd></div>
@@ -96,10 +136,10 @@
       <h2>Most software does everything. Ours does the job.</h2>
       <p>Off-the-shelf tools come with a hundred features and miss the two you need. We start with the part of the day that wastes the most time, get that right, and only then add the next piece.</p>
     </div>
-    <p class="wall" aria-hidden="true"><span>Spreadsheets. Sticky notes. Group chats. Missed calls. Paper forms.</span> One system your whole team uses. <span>Lost invoices. Copy and paste. Five logins. Voicemail. Another app.</span></p>
+    <p class="wall" aria-hidden="true"><span>Spreadsheets. Sticky notes. Group chats. Missed calls. Paper forms.</span> <em>One system your whole team uses.</em> <span>Lost invoices. Copy and paste. Five logins. Voicemail. Another app.</span></p>
   </section>
 
-  <section class="process">
+  <section class="process steel">
     <h2>How we build an application</h2>
     <ol>
       <li><h3>Look</h3><p>We sit with people who do the work and follow a job from start to finish.</p><p>That way we fix a real problem.</p></li>
@@ -131,7 +171,7 @@
     </div>
   </section>
 
-  <section class="contact" id="contact">
+  <section class="contact steel" id="contact">
     <div>
       <h2>What should your software do?</h2>
       <p>A rough answer is fine. You can also email <a id="email" href="mailto:focusmarketingagency2026@gmail.com">focusmarketingagency2026@gmail.com</a>.</p>
