@@ -1,6 +1,7 @@
 // The software banner slides sideways and its slabs turn in 3D as the page scrolls down.
 // Without this, or with reduced motion, it is a normal row you swipe.
 const block = document.querySelector('.screen');
+const corners = [...document.querySelectorAll('.relief i')];
 const run = document.querySelector('.run');
 const track = run.querySelector('.track');
 const slabs = [...track.querySelectorAll('.slab')];
@@ -12,6 +13,11 @@ let pinned = false, fit = 1, travel = 0, width = 0, middles = [], frame = 0, las
 function draw() {
   const turn = width < 800 ? 0.6 : 1;
   block.style.transform = `translateZ(${-90 * now.lean}px) rotateX(${(18 * now.lean - now.py * 4) * turn}deg) rotateY(${(-10 * now.lean + now.px * 5) * turn}deg)`;
+  // The logo's corners drift apart as the page scrolls and lean after the pointer
+  corners.forEach((corner, i) => {
+    const way = i ? 1 : -1, apart = (1 - now.lean) * 9 * way;
+    corner.style.transform = `translate3d(${apart - now.px * (1 + i)}vw, ${apart * 0.6 - now.py * (0.6 + i * 0.6)}vw, 0)`;
+  });
   if (!pinned) return;
   track.style.transform = `translate3d(${-now.x}px, 0, 0) scale(${fit})`;
   slabs.forEach((slab, i) => {
@@ -50,7 +56,7 @@ function measure() {
   middles = slabs.map(s => (s.offsetLeft + s.offsetWidth / 2) * fit);
   run.style.height = pinned ? `${travel + track.parentElement.offsetHeight}px` : '';
   if (!pinned) [track, ...slabs].forEach(el => { el.style.transform = ''; });
-  if (still.matches) block.style.transform = '';
+  if (still.matches) [block, ...corners].forEach(el => { el.style.transform = ''; });
   aim();
   Object.assign(now, { x: goal.x, lean: goal.lean });
   if (!still.matches) draw();
