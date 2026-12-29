@@ -71,6 +71,13 @@ if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => {
   wake();
 }, { passive: true });
 
+for (const opener of document.querySelectorAll('[data-opens]')) {
+  const panel = document.getElementById(opener.dataset.opens);
+  opener.addEventListener('click', () => panel.showModal());
+  // A click on the dialog itself is a click outside its content
+  panel.addEventListener('click', e => { if (e.target === panel || e.target.closest('.close, a')) panel.close(); });
+}
+
 // shortcut: the form opens the visitor's email app, switch to a form service when enquiries should arrive without one
 document.querySelector('form').addEventListener('submit', e => {
   e.preventDefault();

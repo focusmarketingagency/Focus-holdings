@@ -115,7 +115,7 @@
   <section class="products" id="products">
     <h2>Our products</h2>
     <p class="range">We make a range of products for different kinds of business. Here are two of them, with more to come on this page.</p>
-    <!-- When the product websites are ready, end each description with: <a class="button" href="ADDRESS">Visit the REDII website</a> -->
+    <!-- When a product website is ready, point the last button in its panel there instead of #contact. -->
     <article class="product">
       <div class="phones">
         <img loading="lazy" src="products/redii-tickets.webp" width="752" height="1634" alt="REDII reservations screen with two booked events">
@@ -126,6 +126,7 @@
         <p class="for">The guest app</p>
         <p>Find and book nights out. Browse venues and events, buy tickets, RSVP to free nights, or pick a table on the venue’s floor plan. Payment is made securely by card, and every booking comes with a QR code for the door.</p>
         <p>Going as a group is easy too. Send tickets as gifts, invite friends to your table, or request a private party and manage the guest list.</p>
+        <button class="button" type="button" data-opens="more-redii" aria-haspopup="dialog">Learn more<span class="hidden"> about REDII</span></button>
       </div>
     </article>
     <article class="product">
@@ -138,25 +139,44 @@
         <p class="for">The staff app</p>
         <p>Run the venue before and during the night. Create events, set up tickets and packages, design the floor plan, and see ticket sales, table money and bar sales in one place.</p>
         <p>On the night, everyone works from the same live information. Door staff scan guests in, hosts manage tables, bartenders handle orders and stock, and promoters follow their own sales.</p>
+        <button class="button" type="button" data-opens="more-redii-plus" aria-haspopup="dialog">Learn more<span class="hidden"> about REDII+</span></button>
       </div>
     </article>
+    <dialog class="glass" id="more-redii" aria-labelledby="more-redii-name" closedby="any">
+      <div>
+        <button class="close" type="button" aria-label="Close"></button>
+        <h3 id="more-redii-name">REDII</h3>
+        <p class="for">The guest app</p>
+        <dl>
+          <div><dt>Find</dt><dd>Browse venues and upcoming events, see what’s on and when, and open an event for the details.</dd></div>
+          <div><dt>Book</dt><dd>Buy tickets, RSVP to free nights, or pick a table on the floor plan with packages and add-ons.</dd></div>
+          <div><dt>Go together</dt><dd>Send tickets as gifts, invite friends to your table, and choose whether to appear on the “Who’s coming” list.</dd></div>
+          <div><dt>Host</dt><dd>Request a private party, then manage the guest list and share an RSVP link once it’s approved.</dd></div>
+          <div><dt>Keep track</dt><dd>Tickets, reservations and party requests stay in the app, each booking with its QR code for the door.</dd></div>
+        </dl>
+        <a class="button" href="#contact">Ask us about REDII</a>
+      </div>
+    </dialog>
+    <dialog class="glass" id="more-redii-plus" aria-labelledby="more-redii-plus-name" closedby="any">
+      <div>
+        <button class="close" type="button" aria-label="Close"></button>
+        <h3 id="more-redii-plus-name">REDII+</h3>
+        <p class="for">The staff app</p>
+        <dl>
+          <div><dt>Set up</dt><dd>Create events, ticket types, packages and add-ons, and design the floor plan.</dd></div>
+          <div><dt>Your team</dt><dd>Managers, hosts, servers, bartenders, security and promoters each see only the tools they need.</dd></div>
+          <div><dt>The door</dt><dd>Staff scan QR codes to check guests in, and hosts seat walk-ins and assign servers.</dd></div>
+          <div><dt>The bar</dt><dd>Bartenders handle orders, tabs and stock.</dd></div>
+          <div><dt>The numbers</dt><dd>Dashboards show ticket sales, table money and bar sales. Promoters follow the sales and commission from their own links.</dd></div>
+        </dl>
+        <a class="button" href="#contact">Ask us about REDII+</a>
+      </div>
+    </dialog>
   </section>
 
   <section class="company" id="company">
     <h2>One company behind every product</h2>
-    <div>
-      <div>
-        <p>Focus Software Company makes software for service businesses. We have a range of products, each made for a different kind of work, and we own all of them.</p>
-        <p>That way the people who make the software are the people who look after it.</p>
-        <p>Not sure which one you need? <a href="#contact">Tell us how you work</a> and we’ll point you to it.</p>
-      </div>
-      <dl>
-        <div><dt>Company</dt><dd>Focus Software Company</dd></div>
-        <div><dt>Based in</dt><dd>United States</dd></div>
-        <div><dt>What we make</dt><dd>Software products for service businesses</dd></div>
-        <div><dt>Contact</dt><dd><a href="mailto:focusmarketingagency2026@gmail.com">focusmarketingagency2026@gmail.com</a></dd></div>
-      </dl>
-    </div>
+    <p>We make software for service businesses, and we own every product we build. The people who make it are the people who look after it.</p>
   </section>
 
   <section class="approach">
