@@ -1,7 +1,7 @@
 // The software banner slides sideways and its slabs turn in 3D as the page scrolls down.
 // Without this, or with reduced motion, it is a normal row you swipe.
 const block = document.querySelector('.screen');
-const corners = [...document.querySelectorAll('.relief i')];
+const corners = [...document.querySelectorAll('.hero .relief i')];
 const run = document.querySelector('.run');
 const track = run.querySelector('.track');
 const slabs = [...track.querySelectorAll('.slab')];
