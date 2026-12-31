@@ -201,10 +201,15 @@ img { display: block; height: auto; }
 .product { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px clamp(40px, 7vw, 120px); align-items: center; margin-top: clamp(48px, 7vw, 112px); }
 .product:nth-of-type(even) { grid-template-columns: 1fr 1.15fr; }
 .product:nth-of-type(even) .phones { order: 1; }
-.phones { display: flex; justify-content: center; perspective: 1600px; }
-.phones img { width: min(48%, 300px); border: 6px solid var(--frame); border-radius: 30px; box-shadow: 0 40px 50px -24px rgb(0 0 0 / .6); }
-.phones img:first-child { margin: 56px -34px 0 0; transform: rotateY(16deg) translateZ(-60px); }
-.phones img:last-child { transform: rotateY(-8deg); }
+/* phone.js draws these as 3D phones. The pictures show on their own only if it can't. */
+.phones { display: flex; justify-content: center; align-items: center; gap: 16px; min-width: 0; }
+.phones img { width: min(48%, 300px); border-radius: 30px; box-shadow: 0 40px 50px -24px rgb(0 0 0 / .6); }
+.phones.three { position: relative; aspect-ratio: 1 / 1.02; }
+.phones.three img { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.phones canvas { position: absolute; inset: -5% -4%; width: 108%; height: 110%; cursor: grab; touch-action: pan-y; }
+.phones canvas:active { cursor: grabbing; }
+/* The shadow on the floor under the pair */
+.phones.three::before { content: ""; position: absolute; inset: auto 12% 1%; height: 9%; background: radial-gradient(closest-side, rgb(0 0 0 / .42), transparent); }
 .product h3 img { width: auto; height: clamp(76px, 8.4vw, 132px); }
 [data-theme="dark"] .on-light, :root:not([data-theme="dark"]) .on-dark { display: none; }
 .product p { max-width: 46ch; margin-bottom: 14px; }
@@ -328,9 +333,6 @@ footer small { grid-column: 1 / -1; font-size: 14px; }
     .contact .relief i { animation: close linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
     .contact .relief i:first-child { --from: -16vw, -9vw; }
     .contact .relief i:last-child { --from: 16vw, 9vw; }
-    .phones img { animation: orbit linear both; animation-timeline: view(); }
-    .phones img:first-child { --y: 180px; --turn: 62deg; --rest: rotateY(16deg) translateZ(-60px); }
-    .phones img:last-child { --y: 70px; --turn: -48deg; --rest: rotateY(-8deg); }
   }
 }
 @keyframes slide { to { translate: var(--go); } }
@@ -339,7 +341,6 @@ footer small { grid-column: 1 / -1; font-size: 14px; }
 @keyframes stand { from { transform: perspective(700px) rotateX(78deg); } }
 @keyframes roll { from { transform: translateY(-150px) perspective(900px) rotateX(-80deg); } 38%, 62% { transform: translateY(0) perspective(900px) rotateX(0deg); } to { transform: translateY(150px) perspective(900px) rotateX(80deg); } }
 @keyframes close { from { transform: translate(var(--from)); } }
-@keyframes orbit { from { transform: translateY(var(--y)) rotateY(var(--turn)); } 44%, 56% { transform: var(--rest); } to { transform: translateY(calc(var(--y) * -.4)) rotateY(calc(var(--turn) * -.6)); } }
 
 @media (pointer: coarse) { footer nav a { padding: 11px 0; } }
 @media (max-width: 1000px) {
